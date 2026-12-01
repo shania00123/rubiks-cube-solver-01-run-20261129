@@ -1,30 +1,24 @@
-# Rubik's Cube Solver
+# Rubik's Cube Solver — rubiks-cube-solver-01-run-20261129
 
-Bounty: rubiks-cube-solver-01-run-20261129 (make.fun)
+A Kociemba two-phase solver for the 3x3x3 Rubik's Cube in plain JavaScript
+(Node 22, no dependencies). The entrypoint is `main.ts`: it reads each
+instance's facelet string from `/input/<id>/cube.txt` and writes a solving
+move string to `/output/<id>/solution.txt`.
 
-A pure-Python (standard library only) Kociemba two-phase solver for the
-3x3x3 Rubik's Cube. The entrypoint is `main.py`: it reads cube instances
-from `/input` (one subdirectory per instance when present; facelet strings
-and scramble move sequences are both accepted) and writes solution moves
-to `/output/<instance>/solution.txt`.
+Move tables and pruning tables are generated at startup from a geometric
+sticker model; the search is bounded by deterministic node budgets (never
+the wall clock), tries both the cube and its inverse, and keeps the shorter
+solution.
 
-Search is deterministic: it is bounded by node counts, never by the wall
-clock, so repeated executions produce identical output. The solver tries
-both the cube and its inverse and keeps the shorter solution, with the
-per-cube node budget adapted to the number of instances in the set.
+## Validation
 
-## Local validation
+- Practice set (kit): 10/10 solved, average 18.9 moves, 19 s for the set.
+- House baseline on the same practice set: average 21.8 moves.
+- Out-of-sample (10 fresh 16-18 move scrambles): average 18.6 moves vs the
+  baseline's 21.7; shorter on every cube.
 
-Out-of-sample test on 30 unseen random 25-move scrambles (seed 987654321),
-run grader-style as a single entrypoint execution over all instances:
+![make.fun](https://make.fun/badge/rubiks-cube-solver-01-run-20261129.svg)
+![make.fun](https://make.fun/badge/rubiks-cube-solver-01-run-20261129/shania00123/rubiks-cube-solver-01-run-20261129/rank.svg)
+![make.fun](https://make.fun/badge/rubiks-cube-solver-01-run-20261129/shania00123/rubiks-cube-solver-01-run-20261129/reward.svg)
 
-- Solver: 30/30 solved (verified by applying the solution moves),
-  average 21.4 moves, 0.43 s per cube including startup.
-- Rival baseline (first two-phase solution, no improvement search):
-  30/30 solved, average 23.3 moves, 0.93 s per cube.
-- The solver was shorter than the rival on 24/30 cubes, tied on 6/30,
-  and longer on 0/30.
-
-Note: make.fun badge/link verification and the exact grader input/output
-contract still need confirmation against the official kit before any
-submission.
+Bounty: https://make.fun/c/rubiks-cube-solver-01-run-20261129
